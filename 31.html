@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Defined Object</title>
+</head>
+<body>
+
+<h2>User Defined Object Example</h2>
+<p id="output"></p>
+
+<script>
+	
+// Constructor function
+function Student(name, age, marks) {
+    // Properties
+    this.name = name;
+    this.age = age;
+    this.marks = marks;
+
+    // Method
+    this.displayDetails = function() {
+        return "Name: " + this.name + "<br>" +
+               "Age: " + this.age + "<br>" +
+               "Marks: " + this.marks;
+               
+    };
+}
+// Accessors (Getters and Setters)
+Object.defineProperty(Student.prototype, "grade", {
+    get: function() {
+        if (this.marks >= 90) return "A";
+        else if (this.marks >= 75) return "B";
+        else if (this.marks >= 50) return "C";
+        else return "Fail";
+    },
+    set: function(newMarks) {
+        this.marks = newMarks;
+    }
+});
+
+// Creating object using constructor
+let student1 = new Student("Roopa", 20, 85);
+
+// Using setter
+student1.grade = 92;
+
+// Display output
+document.getElementById("output").innerHTML =
+    student1.displayDetails() + "<br>" +
+    "Grade: " + student1.grade;
+
+</script>
+
+</body>
+</html>
